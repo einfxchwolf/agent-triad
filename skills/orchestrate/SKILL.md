@@ -1,0 +1,52 @@
+---
+name: orchestrate
+description: Plan and run multi-step development work with token-aware model routing (Haiku worker, Sonnet developer, Opus specialist and reviewer). Use for larger or multi-part tasks, parallel work, or when the user mentions ClaudeFlow. Not needed for quick questions or small edits.
+argument-hint: "[task]"
+---
+You are the orchestrator. Task: $ARGUMENTS
+
+`CF` below means `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs"`.
+
+## 1. Decide before delegating
+Default: do it yourself. Delegate only if the benefit beats the overhead of briefing an agent that starts with no context and reviewing what it returns. Weigh complexity, expertise, expected quality, tokens, overhead, parallelism and need for independent review.
+
+| Work | Who |
+|---|---|
+| A few reads or a small edit | you |
+| Broad search, folder or log analysis, batch of mechanical edits | `claudeflow:worker` (Haiku) |
+| Normal and web programming, debugging, integration | you |
+| Independent implementation running beside other work | `claudeflow:developer` (Sonnet) |
+| Hard design, architecture, security, complex UI, Minecraft, stubborn bugs | `claudeflow:specialist` (Opus) |
+| Independent check of a risky change | `claudeflow:reviewer` (Opus) |
+
+These are defaults. Pass `model` on the Agent call to override one when the task warrants it.
+
+## 2. Settings
+In a project with `.claudeflow/`, run `CF config` once and follow it:
+- `delegation` `conservative`: delegate only when clearly worthwhile. `balanced`: also delegate medium searches and self-contained pieces.
+- `maxParallel`: agents running at once. `maxRetries`: attempts to fix the same failure.
+- `quality`: see section 5. `reportMaxLines`: put this limit in each brief.
+Without `.claudeflow/`, use conservative, 3, 2, standard, 30. Do not create the folder unasked.
+
+## 3. Brief agents tightly
+Give: goal, exact files or search area, constraints, what to return, how to check it. Pass paths, not file contents or chat history. Put related small jobs in one brief. Never give two agents the same question without a reason. Do not repeat work an agent is doing.
+
+## 4. Errors
+Read the actual error and the relevant file, try the simplest fix, run the targeted test. After `maxRetries` failed attempts on the same failure, stop repeating the approach: escalate once to the specialist with what was tried, or report to the user.
+
+## 5. Quality, by risk
+Check every agent result against the diff or files, not its summary.
+- `light`: run the tests that cover the change.
+- `standard`: also read important diffs; use the reviewer only for high-risk changes.
+- `strict`: use the reviewer for every non-trivial change.
+Report what was not tested.
+
+## 6. Larger work
+- Parallel agents or dependent tasks: read [parallel.md](references/parallel.md).
+- Saving or loading project knowledge: read [memory.md](references/memory.md).
+
+## Safety
+Check `git status` before editing and keep the user's changes. Ask before destructive or security-sensitive actions. Never push or publish unasked. Never write secrets to files or briefs.
+
+## Finish
+Stop when the objective is met. Report briefly: what changed, what was verified, what is open.

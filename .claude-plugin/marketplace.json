@@ -1,0 +1,12 @@
+{
+  "name": "claudeflow",
+  "description": "Marketplace for the ClaudeFlow plugin.",
+  "owner": { "name": "einfxchwolf" },
+  "plugins": [
+    {
+      "name": "claudeflow",
+      "source": "./",
+      "description": "Token-aware multi-agent orchestration for Claude Code."
+    }
+  ]
+}
