@@ -4,7 +4,7 @@
 2. Run the check:
 
 ```
-claude plugin validate . --profile directory --strict
+claude plugin validate ./plugin --profile directory --strict
 ```
 
 3. Keep it lean: every line in a skill or agent description costs users tokens. Ship only Markdown, JSON and images, with no scripts or hooks, and put code examples in fenced blocks.

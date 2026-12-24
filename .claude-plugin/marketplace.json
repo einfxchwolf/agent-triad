@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "agent-triad",
-      "source": "./",
+      "source": "./plugin",
       "description": "Token-aware multi-agent orchestration for Claude Code."
     }
   ]

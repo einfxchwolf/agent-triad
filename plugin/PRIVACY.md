@@ -21,4 +21,4 @@ None. The plugin has no service, analytics or telemetry, and sends nothing to th
 
 ## Contact
 
-Open an issue at https://github.com/einfxchwolf/agent-triad/issues
+Open an issue in the plugin's repository on GitHub.

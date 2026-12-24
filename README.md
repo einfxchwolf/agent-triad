@@ -6,7 +6,7 @@ Token-aware multi-agent orchestration for [Claude Code](https://code.claude.com/
 
 German quick start: [docs/schnellstart.de.md](docs/schnellstart.de.md)
 
-> Status: 0.3.0. See [Limitations](#limitations) for what has and has not been verified.
+> Status: 0.3.1. See [Limitations](#limitations) for what has and has not been verified.
 
 ## Features
 
@@ -28,8 +28,8 @@ you ── main session (Sonnet): orchestrates and codes
 
 | Path | Content |
 |---|---|
-| `agents/` | The four subagents |
-| `skills/` | `orchestrate`, `init`, `status` |
+| `plugin/agents/` | The four subagents |
+| `plugin/skills/` | `orchestrate`, `init`, `status` |
 
 The orchestrator is your main session, not a subagent. A plugin cannot choose the main session's model, so **select Sonnet yourself**: `claude --model sonnet`, or `/model sonnet`.
 
@@ -56,7 +56,7 @@ From a local clone:
 Or load it for one session without installing:
 
 ```
-claude --plugin-dir /path/to/agent-triad --model sonnet
+claude --plugin-dir /path/to/agent-triad/plugin --model sonnet
 ```
 
 ## Usage
@@ -120,7 +120,7 @@ All settings are instructions the orchestrator is told to follow. Nothing enforc
 
 ## Parallel execution
 
-Independent pieces run as several agents at once, each owning its own files. Overlapping work runs one after another or in separate Git worktrees. The main session integrates and tests the result. This relies on the orchestrator following `skills/orchestrate/references/parallel.md`; there is no separate scheduler.
+Independent pieces run as several agents at once, each owning its own files. Overlapping work runs one after another or in separate Git worktrees. The main session integrates and tests the result. This relies on the orchestrator following `plugin/skills/orchestrate/references/parallel.md`; there is no separate scheduler.
 
 ## Security
 
@@ -131,7 +131,7 @@ Independent pieces run as several agents at once, each owning its own files. Ove
 
 ## Privacy
 
-The author receives no data. Details: [PRIVACY.md](PRIVACY.md).
+The author receives no data. Details: [PRIVACY.md](plugin/PRIVACY.md).
 
 ## Troubleshooting
 
