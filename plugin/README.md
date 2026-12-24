@@ -15,11 +15,11 @@ Token-aware multi-agent orchestration for Claude Code. Your main session, ideall
 |---|---|
 | orchestrate | run a larger task with model routing, quality checks and parallel work |
 | init | create the optional project folder `.agent-triad/` |
-| status | show settings, project notes and open tasks |
+| status | show options, project notes and open tasks |
 
 ## How to use it
 
-Choose Sonnet in the model picker, then ask for the orchestrate skill and describe your task. Settings, project notes and the task list are plain files in `.agent-triad/`. They are instructions that Claude follows, not technically enforced limits.
+Choose Sonnet in the model picker, then ask for the orchestrate skill and describe your task. Options, project notes and the task list are plain files in `.agent-triad/`. They are instructions that Claude follows, not technically enforced limits.
 
 ## What it runs and sends
 

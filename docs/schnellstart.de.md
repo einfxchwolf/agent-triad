@@ -40,14 +40,12 @@ Ein Plugin kann das Hauptmodell nicht festlegen. Deshalb einmal eingeben:
 
 ## 5. Einstellungen
 
-In `.agent-triad/config.json`, zum Beispiel:
+In `.agent-triad/options.md`, zum Beispiel:
 
-```json
-{
-  "maxParallel": 2,
-  "quality": "strict",
-  "agents": { "reviewer": { "enabled": false } }
-}
+```
+maxParallel: 2
+quality: strict
+reviewer.enabled: false
 ```
 
 Die Einstellungen sind Anweisungen an Claude und werden nicht technisch erzwungen. Alle Optionen stehen in der [README](../README.md#configuration).
@@ -56,5 +54,5 @@ Die Einstellungen sind Anweisungen an Claude und werden nicht technisch erzwunge
 
 - Kleine Fragen einfach direkt stellen, ohne `orchestrate`.
 - Opus nur dort, wo es sich lohnt.
-- `quality: "light"` für unkritische Projekte.
+- `quality: light` für unkritische Projekte.
 - Mit `/usage` den Verbrauch prüfen.

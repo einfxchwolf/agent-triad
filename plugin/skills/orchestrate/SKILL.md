@@ -3,7 +3,7 @@ name: orchestrate
 description: Plan and run multi-step development work with token-aware model routing (Haiku worker, Sonnet developer, Opus specialist and reviewer). Use for larger or multi-part tasks, parallel work, or when the user mentions Agent Triad. Not needed for quick questions or small edits.
 argument-hint: "[task]"
 ---
-You are the orchestrator. Task: $ARGUMENTS
+You are the orchestrator for the task the user gave.
 
 ## 1. Decide before delegating
 Default: do it yourself. Delegate only if the benefit beats the overhead of briefing an agent that starts with no context and reviewing what it returns. Weigh complexity, expertise, expected quality, tokens, overhead, parallelism and need for independent review.
@@ -19,15 +19,15 @@ Default: do it yourself. Delegate only if the benefit beats the overhead of brie
 
 These are defaults. Pass `model` on the Agent call to override one when the task warrants it.
 
-## 2. Project state
+## 2. Project notes
 If the project has `.agent-triad/`, read these once, when they exist, and follow them:
-- `config.json`: settings below.
+- `options.md`: the options below, one `key: value` line each.
 - `memory.md`: durable project facts. Project files win over it.
 - `tasks.md`: open work from earlier sessions.
 
-Settings and defaults:
-- `agents.<name>.enabled` (true): never call a disabled agent; do the work yourself or use another.
-- `agents.<name>.model`: if it differs from the agent's default (worker haiku, developer sonnet, specialist and reviewer opus), pass it as `model` on the Agent call.
+Options and defaults:
+- `<agent>.enabled` (true): never call a disabled agent; do the work yourself or use another.
+- `<agent>.model`: if it differs from the agent's default (worker haiku, developer sonnet, specialist and reviewer opus), pass it as `model` on the Agent call.
 - `delegation` (`conservative`): delegate only when clearly worthwhile. `balanced`: also delegate medium searches and self-contained pieces.
 - `maxParallel` (3): agents running at once. `maxRetries` (2): attempts to fix the same failure.
 - `quality` (`standard`): see section 5. `reportMaxLines` (30): put this limit in each brief.
@@ -53,7 +53,7 @@ Report what was not tested.
 - Saving or loading project knowledge: read [memory.md](references/memory.md).
 
 ## Safety
-Check `git status` before editing and keep the user's changes. Ask before destructive or security-sensitive actions. Never push or publish unasked. Never write secrets to files or briefs.
+Look for uncommitted changes before editing and keep them. Ask before destructive or security-sensitive actions. Never push or publish unasked. Never copy passwords or private keys into files or briefs.
 
 ## Finish
 Stop when the objective is met. Report briefly: what changed, what was verified, what is open.

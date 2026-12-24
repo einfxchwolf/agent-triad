@@ -5,7 +5,7 @@ Parallelize only when pieces are independent and large enough to repay coordinat
 1. Split by ownership: each agent gets its own files. Define shared interfaces yourself first.
 2. Order dependent pieces; start a piece only when what it needs is finished.
 3. Start independent agents in one message, at most `maxParallel`.
-4. If two agents must touch the same files, run them one after the other, or give each `isolation: "worktree"` (needs a Git repository with a commit) and merge the branches yourself.
+4. If two agents must touch the same files, run them one after the other, or give each `isolation: "worktree"` (needs version control with at least one saved revision) and merge the branches yourself.
 5. Integrate centrally, then run the combined tests.
 
 ## Task list

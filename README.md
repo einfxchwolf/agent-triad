@@ -6,7 +6,7 @@ Token-aware multi-agent orchestration for [Claude Code](https://code.claude.com/
 
 German quick start: [docs/schnellstart.de.md](docs/schnellstart.de.md)
 
-> Status: 0.3.1. See [Limitations](#limitations) for what has and has not been verified.
+> Status: 0.3.2. See [Limitations](#limitations) for what has and has not been verified.
 
 ## Features
 
@@ -98,12 +98,12 @@ These are defaults. The orchestrator may override the model for a single call.
 
 ## Configuration
 
-`.agent-triad/config.json`, created by `/agent-triad:init`. All keys are optional.
+`.agent-triad/options.md`, created by `/agent-triad:init`, holds one `key: value` line per option. All are optional.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `agents.<name>.enabled` | `true` | Allow this agent |
-| `agents.<name>.model` | haiku / sonnet / opus / opus | `haiku`, `sonnet`, `opus` or `fable` |
+| `<agent>.enabled` | `true` | Allow this agent |
+| `<agent>.model` | haiku / sonnet / opus / opus | `haiku`, `sonnet`, `opus` or `fable` |
 | `delegation` | `conservative` | or `balanced` |
 | `maxParallel` | `3` | Agents at once |
 | `maxRetries` | `2` | Attempts per failure |
@@ -116,7 +116,7 @@ All settings are instructions the orchestrator is told to follow. Nothing enforc
 
 ## Project memory and tasks
 
-`.agent-triad/memory.md` holds architecture, decisions, status, conventions, configuration, known bugs and Minecraft server facts. Entries are keyed, so updates replace instead of piling up. Only the orchestrator writes it; agents propose entries. Commit it if your team should share it. `.agent-triad/tasks.md` tracks larger work and is git-ignored by default.
+`.agent-triad/memory.md` holds architecture, decisions, status, conventions, configuration, known bugs and Minecraft server facts. Entries are keyed, so updates replace instead of piling up. Only the orchestrator writes it; agents propose entries. Commit it if your team should share it. `.agent-triad/tasks.md` tracks larger work.
 
 ## Parallel execution
 
