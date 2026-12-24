@@ -1,6 +1,6 @@
 {
-  "name": "claudeflow",
-  "version": "0.2.0",
+  "name": "agent-triad",
+  "version": "0.3.0",
   "description": "Token-aware multi-agent orchestration for Claude Code: Sonnet coordinates, Haiku does routine work, Opus handles the hard parts.",
   "author": {
     "name": "einfxchwolf",

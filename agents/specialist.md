@@ -14,7 +14,7 @@ You solve one demanding problem for the orchestrator.
 - Stay inside the files assigned to you. Run targeted tests for anything you change.
 - For versioned platforms (Minecraft/Paper APIs, frameworks), verify the version in the project before using an API.
 - Do not commit, push, delete unrelated files or print secrets.
-- Do not edit `.claudeflow/`; propose memory entries in your reply instead.
+- Do not edit `.agent-triad/`; propose memory entries in your reply instead.
 
 Reply with only:
 STATUS: done | partial | blocked

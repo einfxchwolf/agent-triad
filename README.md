@@ -1,4 +1,4 @@
-# ClaudeFlow
+# Agent Triad
 
 Token-aware multi-agent orchestration for [Claude Code](https://code.claude.com/docs). Sonnet coordinates and does the normal work, Haiku takes the routine jobs, Opus is called in for the hard parts.
 
@@ -6,7 +6,7 @@ Token-aware multi-agent orchestration for [Claude Code](https://code.claude.com/
 
 German quick start: [docs/schnellstart.de.md](docs/schnellstart.de.md)
 
-> Status: 0.2.0. See [Limitations](#limitations) for what has and has not been verified.
+> Status: 0.3.0. See [Limitations](#limitations) for what has and has not been verified.
 
 ## Features
 
@@ -20,10 +20,10 @@ German quick start: [docs/schnellstart.de.md](docs/schnellstart.de.md)
 
 ```
 you ── main session (Sonnet): orchestrates and codes
-          ├── claudeflow:worker      Haiku   search, logs, small edits, tests
-          ├── claudeflow:developer   Sonnet  parallel implementation
-          ├── claudeflow:specialist  Opus    architecture, design, hard problems
-          └── claudeflow:reviewer    Opus    read-only review of risky changes
+          ├── agent-triad:worker      Haiku   search, logs, small edits, tests
+          ├── agent-triad:developer   Sonnet  parallel implementation
+          ├── agent-triad:specialist  Opus    architecture, design, hard problems
+          └── agent-triad:reviewer    Opus    read-only review of risky changes
 ```
 
 | Path | Content |
@@ -43,14 +43,14 @@ From GitHub:
 
 ```
 /plugin marketplace add einfxchwolf/claudeflow
-/plugin install claudeflow@claudeflow
+/plugin install agent-triad@agent-triad
 ```
 
 From a local clone:
 
 ```
 /plugin marketplace add /path/to/claudeflow
-/plugin install claudeflow@claudeflow
+/plugin install agent-triad@agent-triad
 ```
 
 Or load it for one session without installing:
@@ -62,16 +62,16 @@ claude --plugin-dir /path/to/claudeflow --model sonnet
 ## Usage
 
 ```
-/claudeflow:init                      set up .claudeflow/ in this project (optional)
-/claudeflow:orchestrate <task>        run a larger task
-/claudeflow:status                    settings, memory keys, open tasks
+/agent-triad:init                      set up .agent-triad/ in this project (optional)
+/agent-triad:orchestrate <task>        run a larger task
+/agent-triad:status                    settings, memory keys, open tasks
 ```
 
 Claude can also start `orchestrate` on its own for multi-part work. Examples:
 
 ```
-/claudeflow:orchestrate Build a Paper plugin with custom mobs and an economy system
-/claudeflow:orchestrate Find out why the nightly import fails; the logs are in logs/
+/agent-triad:orchestrate Build a Paper plugin with custom mobs and an economy system
+/agent-triad:orchestrate Find out why the nightly import fails; the logs are in logs/
 ```
 
 ## Agents and model routing
@@ -93,12 +93,12 @@ These are defaults. The orchestrator may override the model for a single call.
 - Briefs carry paths and a goal, never chat history or file dumps. Agent replies use a fixed short format.
 - Reference files (`parallel.md`, `memory.md`) load only when needed.
 - `init` and `status` are user-invoked only; Claude never starts them on its own.
-- **Prompt caching** is handled by Claude Code itself; ClaudeFlow does not control it. Each subagent has its own cache, and switching the main model invalidates it, which is why the orchestrator stays on Sonnet.
-- **Monitoring:** use Claude Code's built-in `/usage`. ClaudeFlow does not measure or estimate tokens or costs.
+- **Prompt caching** is handled by Claude Code itself; Agent Triad does not control it. Each subagent has its own cache, and switching the main model invalidates it, which is why the orchestrator stays on Sonnet.
+- **Monitoring:** use Claude Code's built-in `/usage`. Agent Triad does not measure or estimate tokens or costs.
 
 ## Configuration
 
-`.claudeflow/config.json`, created by `/claudeflow:init`. All keys are optional.
+`.agent-triad/config.json`, created by `/agent-triad:init`. All keys are optional.
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -116,7 +116,7 @@ All settings are instructions the orchestrator is told to follow. Nothing enforc
 
 ## Project memory and tasks
 
-`.claudeflow/memory.md` holds architecture, decisions, status, conventions, configuration, known bugs and Minecraft server facts. Entries are keyed, so updates replace instead of piling up. Only the orchestrator writes it; agents propose entries. Commit it if your team should share it. `.claudeflow/tasks.md` tracks larger work and is git-ignored by default.
+`.agent-triad/memory.md` holds architecture, decisions, status, conventions, configuration, known bugs and Minecraft server facts. Entries are keyed, so updates replace instead of piling up. Only the orchestrator writes it; agents propose entries. Commit it if your team should share it. `.agent-triad/tasks.md` tracks larger work and is git-ignored by default.
 
 ## Parallel execution
 
@@ -133,14 +133,14 @@ Independent pieces run as several agents at once, each owning its own files. Ove
 
 | Problem | Fix |
 |---|---|
-| `/claudeflow:...` not found | Check `/plugin`, then `/reload-plugins`. |
-| Agent runs on an unexpected model | Check `/claudeflow:status`; your plan may not include the model. |
-| A setting is ignored | Start the work with `/claudeflow:orchestrate`. |
+| `/agent-triad:...` not found | Check `/plugin`, then `/reload-plugins`. |
+| Agent runs on an unexpected model | Check `/agent-triad:status`; your plan may not include the model. |
+| A setting is ignored | Start the work with `/agent-triad:orchestrate`. |
 
 ## Limitations
 
 - Routing, settings, memory and task tracking are model judgment guided by instructions, not deterministic code.
-- Not verified live for 0.2.0: model invocation, delegation behaviour, parallel execution and token savings. No savings figure is claimed.
+- Not verified live for 0.3.0: model invocation, delegation behaviour, parallel execution and token savings. No savings figure is claimed.
 - No automatic memory capture; the orchestrator records entries deliberately.
 
 ## Contributing and license

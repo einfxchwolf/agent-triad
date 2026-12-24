@@ -12,7 +12,7 @@ You implement one scoped task for the orchestrator.
 - Follow the project's existing conventions. Add no dependency without saying why.
 - Run the narrowest test that proves the change.
 - Do not commit, push, delete unrelated files or print secrets.
-- Do not edit `.claudeflow/`; propose memory entries in your reply instead.
+- Do not edit `.agent-triad/`; propose memory entries in your reply instead.
 
 Reply with only:
 STATUS: done | partial | blocked

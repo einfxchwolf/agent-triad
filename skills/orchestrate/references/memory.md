@@ -1,11 +1,11 @@
 # Project memory
 
-`.claudeflow/memory.md` holds durable facts shared by all sessions. Only the orchestrator writes it; agents propose entries in their replies. Project files win over memory: fix or remove entries that disagree. Do not write it when `memory.enabled` is false.
+`.agent-triad/memory.md` holds durable facts shared by all sessions. Only the orchestrator writes it; agents propose entries in their replies. Project files win over memory: fix or remove entries that disagree. Do not write it when `memory.enabled` is false.
 
 Format:
 
 ```markdown
-# ClaudeFlow project memory
+# Agent Triad project memory
 
 ## decisions
 - **storage**: SQLite, file at data/app.db

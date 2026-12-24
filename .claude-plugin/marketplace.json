@@ -1,10 +1,12 @@
 {
-  "name": "claudeflow",
-  "description": "Marketplace for the ClaudeFlow plugin.",
-  "owner": { "name": "einfxchwolf" },
+  "name": "agent-triad",
+  "description": "Marketplace for the Agent Triad plugin.",
+  "owner": {
+    "name": "einfxchwolf"
+  },
   "plugins": [
     {
-      "name": "claudeflow",
+      "name": "agent-triad",
       "source": "./",
       "description": "Token-aware multi-agent orchestration for Claude Code."
     }

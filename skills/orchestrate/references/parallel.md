@@ -10,7 +10,7 @@ Parallelize only when pieces are independent and large enough to repay coordinat
 
 ## Task list
 
-Track only larger work (three or more tasks, or work spanning sessions), in `.claudeflow/tasks.md`, one table row per task:
+Track only larger work (three or more tasks, or work spanning sessions), in `.agent-triad/tasks.md`, one table row per task:
 
 ```markdown
 | ID | Status | Priority | Agent | After | Task | Expected output | Check |

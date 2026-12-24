@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Plan and run multi-step development work with token-aware model routing (Haiku worker, Sonnet developer, Opus specialist and reviewer). Use for larger or multi-part tasks, parallel work, or when the user mentions ClaudeFlow. Not needed for quick questions or small edits.
+description: Plan and run multi-step development work with token-aware model routing (Haiku worker, Sonnet developer, Opus specialist and reviewer). Use for larger or multi-part tasks, parallel work, or when the user mentions Agent Triad. Not needed for quick questions or small edits.
 argument-hint: "[task]"
 ---
 You are the orchestrator. Task: $ARGUMENTS
@@ -11,16 +11,16 @@ Default: do it yourself. Delegate only if the benefit beats the overhead of brie
 | Work | Who |
 |---|---|
 | A few reads or a small edit | you |
-| Broad search, folder or log analysis, batch of mechanical edits | `claudeflow:worker` (Haiku) |
+| Broad search, folder or log analysis, batch of mechanical edits | `agent-triad:worker` (Haiku) |
 | Normal and web programming, debugging, integration | you |
-| Independent implementation running beside other work | `claudeflow:developer` (Sonnet) |
-| Hard design, architecture, security, complex UI, Minecraft, stubborn bugs | `claudeflow:specialist` (Opus) |
-| Independent check of a risky change | `claudeflow:reviewer` (Opus) |
+| Independent implementation running beside other work | `agent-triad:developer` (Sonnet) |
+| Hard design, architecture, security, complex UI, Minecraft, stubborn bugs | `agent-triad:specialist` (Opus) |
+| Independent check of a risky change | `agent-triad:reviewer` (Opus) |
 
 These are defaults. Pass `model` on the Agent call to override one when the task warrants it.
 
 ## 2. Project state
-If the project has `.claudeflow/`, read these once, when they exist, and follow them:
+If the project has `.agent-triad/`, read these once, when they exist, and follow them:
 - `config.json`: settings below.
 - `memory.md`: durable project facts. Project files win over it.
 - `tasks.md`: open work from earlier sessions.
@@ -33,7 +33,7 @@ Settings and defaults:
 - `quality` (`standard`): see section 5. `reportMaxLines` (30): put this limit in each brief.
 - `memory.enabled` (true), `memory.maxEntries` (100): see memory.md below.
 
-Without `.claudeflow/`, use the defaults and do not create the folder unasked.
+Without `.agent-triad/`, use the defaults and do not create the folder unasked.
 
 ## 3. Brief agents tightly
 Give: goal, exact files or search area, constraints, what to return, how to check it. Pass paths, not file contents or chat history. Put related small jobs in one brief. Never give two agents the same question without a reason. Do not repeat work an agent is doing.
