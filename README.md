@@ -129,6 +129,10 @@ Independent pieces run as several agents at once, each owning its own files. Ove
 - The plugin ships no scripts and no hooks and grants no permission.
 - Never put secrets in project memory.
 
+## Privacy
+
+The author receives no data. Details: [PRIVACY.md](PRIVACY.md).
+
 ## Troubleshooting
 
 | Problem | Fix |
