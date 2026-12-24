@@ -42,21 +42,21 @@ Requirements: Claude Code. Validated with Claude Code 2.1.354.
 From GitHub:
 
 ```
-/plugin marketplace add einfxchwolf/claudeflow
+/plugin marketplace add einfxchwolf/agent-triad
 /plugin install agent-triad@agent-triad
 ```
 
 From a local clone:
 
 ```
-/plugin marketplace add /path/to/claudeflow
+/plugin marketplace add /path/to/agent-triad
 /plugin install agent-triad@agent-triad
 ```
 
 Or load it for one session without installing:
 
 ```
-claude --plugin-dir /path/to/claudeflow --model sonnet
+claude --plugin-dir /path/to/agent-triad --model sonnet
 ```
 
 ## Usage

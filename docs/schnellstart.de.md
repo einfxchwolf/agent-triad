@@ -11,11 +11,11 @@ Agent Triad verteilt Aufgaben in Claude Code auf drei Modelle: **Sonnet** koordi
 In Claude Code eingeben:
 
 ```
-/plugin marketplace add einfxchwolf/claudeflow
+/plugin marketplace add einfxchwolf/agent-triad
 /plugin install agent-triad@agent-triad
 ```
 
-Aus einem lokalen Ordner: `/plugin marketplace add C:\pfad\zu\claudeflow`.
+Aus einem lokalen Ordner: `/plugin marketplace add C:\pfad\zu\agent-triad`.
 
 ## 3. Sonnet wählen
 
