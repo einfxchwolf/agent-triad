@@ -6,16 +6,15 @@ Token-aware multi-agent orchestration for [Claude Code](https://code.claude.com/
 
 German quick start: [docs/schnellstart.de.md](docs/schnellstart.de.md)
 
-> Status: 0.1.0. See [Limitations](#limitations) for what has and has not been verified.
+> Status: 0.2.0. See [Limitations](#limitations) for what has and has not been verified.
 
 ## Features
 
 - Four agents, each with a default model and restricted tools
 - A short orchestration skill with routing, delegation, retry and quality rules; details load only when needed
-- Shared project memory (one Markdown file) and a lightweight task list with dependencies
+- Shared project memory and a lightweight task list, both plain Markdown files
 - Per-project configuration
-- Token report per model and agent from your local transcripts
-- No npm dependencies
+- Markdown and JSON only: no scripts, no hooks, no dependencies
 
 ## Architecture
 
@@ -30,10 +29,7 @@ you ── main session (Sonnet): orchestrates and codes
 | Path | Content |
 |---|---|
 | `agents/` | The four subagents |
-| `skills/` | `orchestrate`, `init`, `status`, `usage` |
-| `hooks/`, `scripts/hook.mjs` | Session context and agent guard |
-| `scripts/state.mjs` | Configuration, memory, tasks |
-| `scripts/usage.mjs` | Token report |
+| `skills/` | `orchestrate`, `init`, `status` |
 
 The orchestrator is your main session, not a subagent. A plugin cannot choose the main session's model, so **select Sonnet yourself**: `claude --model sonnet`, or `/model sonnet`.
 
@@ -41,7 +37,7 @@ Subagents cannot spawn further agents (they have no `Agent` tool).
 
 ## Installation
 
-Requirements: Claude Code, and Node.js 18 or newer on your `PATH` (used by the hooks and scripts). Validated and install-tested with Claude Code 2.1.354.
+Requirements: Claude Code. Validated with Claude Code 2.1.354.
 
 From GitHub:
 
@@ -69,7 +65,6 @@ claude --plugin-dir /path/to/claudeflow --model sonnet
 /claudeflow:init                      set up .claudeflow/ in this project (optional)
 /claudeflow:orchestrate <task>        run a larger task
 /claudeflow:status                    settings, memory keys, open tasks
-/claudeflow:usage [--all]             recorded token usage
 ```
 
 Claude can also start `orchestrate` on its own for multi-part work. Examples:
@@ -97,37 +92,31 @@ These are defaults. The orchestrator may override the model for a single call.
 - The orchestrator does small things itself; delegation has to pay for itself.
 - Briefs carry paths and a goal, never chat history or file dumps. Agent replies use a fixed short format.
 - Reference files (`parallel.md`, `memory.md`) load only when needed.
-- `init`, `status` and `usage` are user-invoked only; Claude never starts them on its own.
-- Fixed overhead: about 400 tokens per session for skill and agent descriptions (`claude plugin details` estimate, 0.1.0).
-- The session hook prints nothing in projects without `.claudeflow/`, and only memory *keys* otherwise.
+- `init` and `status` are user-invoked only; Claude never starts them on its own.
 - **Prompt caching** is handled by Claude Code itself; ClaudeFlow does not control it. Each subagent has its own cache, and switching the main model invalidates it, which is why the orchestrator stays on Sonnet.
-- **Monitoring:** `/claudeflow:usage` shows input, output, cache-read and cache-write tokens per model and agent, plus agent invocations. It never estimates costs; use `/usage` for that.
+- **Monitoring:** use Claude Code's built-in `/usage`. ClaudeFlow does not measure or estimate tokens or costs.
 
 ## Configuration
 
 `.claudeflow/config.json`, created by `/claudeflow:init`. All keys are optional.
 
-| Key | Default | Meaning | Enforced by |
-|---|---|---|---|
-| `agents.<name>.enabled` | `true` | Allow this agent | hook |
-| `agents.<name>.model` | haiku / sonnet / opus / opus | `haiku`, `sonnet`, `opus` or `fable` | hook (a model named on a call wins) |
-| `delegation` | `conservative` | or `balanced` | instructions |
-| `maxParallel` (1-8) | `3` | Agents at once | instructions; `task ready` lists no more than this |
-| `maxRetries` (0-5) | `2` | Attempts per failure | instructions; `task set ... failed` warns |
-| `quality` | `standard` | `light`, `standard`, `strict` | instructions |
-| `reportMaxLines` (5-200) | `30` | Agent reply length | instructions |
-| `memory.enabled` | `true` | Allow memory writes | script |
-| `memory.maxEntries` | `100` | Memory size limit | script |
+| Key | Default | Meaning |
+|---|---|---|
+| `agents.<name>.enabled` | `true` | Allow this agent |
+| `agents.<name>.model` | haiku / sonnet / opus / opus | `haiku`, `sonnet`, `opus` or `fable` |
+| `delegation` | `conservative` | or `balanced` |
+| `maxParallel` | `3` | Agents at once |
+| `maxRetries` | `2` | Attempts per failure |
+| `quality` | `standard` | `light`, `standard`, `strict` |
+| `reportMaxLines` | `30` | Agent reply length |
+| `memory.enabled` | `true` | Allow memory writes |
+| `memory.maxEntries` | `100` | Memory size limit |
 
-"Instructions" means the model is told to follow it; nothing technically prevents it from doing otherwise. Invalid values are reported and replaced by the default.
+All settings are instructions the orchestrator is told to follow. Nothing enforces or validates them technically. They apply when work goes through the `orchestrate` skill.
 
 ## Project memory and tasks
 
-`.claudeflow/memory.md` holds architecture, decisions, status, conventions, configuration, known bugs and Minecraft server facts. Entries are keyed, so updates replace instead of piling up. Only the orchestrator writes it; agents propose entries. Commit it if your team should share it. `tasks.json` is git-ignored by default.
-
-```
-node scripts/state.mjs help
-```
+`.claudeflow/memory.md` holds architecture, decisions, status, conventions, configuration, known bugs and Minecraft server facts. Entries are keyed, so updates replace instead of piling up. Only the orchestrator writes it; agents propose entries. Commit it if your team should share it. `.claudeflow/tasks.md` tracks larger work and is git-ignored by default.
 
 ## Parallel execution
 
@@ -137,26 +126,21 @@ Independent pieces run as several agents at once, each owning its own files. Ove
 
 - Agents are instructed not to commit, push, delete unrelated files or print secrets. Your Claude Code permission settings are the actual protection.
 - `worker`, `developer` and `specialist` can edit files and run shell commands. `reviewer` has no edit tools but does have a shell.
-- The hooks never grant a permission.
+- The plugin ships no scripts and no hooks and grants no permission.
 - Never put secrets in project memory.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| Hook error mentioning `node` | Install Node.js and restart Claude Code. |
 | `/claudeflow:...` not found | Check `/plugin`, then `/reload-plugins`. |
-| Agent runs on an unexpected model | Check `/claudeflow:status` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`; your plan may not include the model. |
-| "disabled in .claudeflow/config.json" | Re-enable the agent in the config. |
-| Usage report finds no transcripts | Run it from the folder you started Claude Code in. |
-| Stale `.claudeflow/.lock` | It expires after 30 seconds. |
+| Agent runs on an unexpected model | Check `/claudeflow:status`; your plan may not include the model. |
+| A setting is ignored | Start the work with `/claudeflow:orchestrate`. |
 
 ## Limitations
 
-- Routing and quality control are model judgment guided by instructions, not deterministic code.
-- Verified in a real Claude Code 2.1.354 session: all four agents and skills are discovered and the SessionStart hook runs (Windows).
-- Not verified live for 0.1.0: model invocation, delegation behaviour, parallel execution, the PreToolUse hook (model override and disabled-agent block) and token savings. No savings figure is claimed. `node test/live-check.mjs` covers invocation, model selection and the hook.
-- The usage report reads Claude Code's internal transcript format, which may change.
+- Routing, settings, memory and task tracking are model judgment guided by instructions, not deterministic code.
+- Not verified live for 0.2.0: model invocation, delegation behaviour, parallel execution and token savings. No savings figure is claimed.
 - No automatic memory capture; the orchestrator records entries deliberately.
 
 ## Contributing and license

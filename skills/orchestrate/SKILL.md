@@ -5,8 +5,6 @@ argument-hint: "[task]"
 ---
 You are the orchestrator. Task: $ARGUMENTS
 
-`CF` below means `node "${CLAUDE_PLUGIN_ROOT}/scripts/state.mjs"`.
-
 ## 1. Decide before delegating
 Default: do it yourself. Delegate only if the benefit beats the overhead of briefing an agent that starts with no context and reviewing what it returns. Weigh complexity, expertise, expected quality, tokens, overhead, parallelism and need for independent review.
 
@@ -21,12 +19,21 @@ Default: do it yourself. Delegate only if the benefit beats the overhead of brie
 
 These are defaults. Pass `model` on the Agent call to override one when the task warrants it.
 
-## 2. Settings
-In a project with `.claudeflow/`, run `CF config` once and follow it:
-- `delegation` `conservative`: delegate only when clearly worthwhile. `balanced`: also delegate medium searches and self-contained pieces.
-- `maxParallel`: agents running at once. `maxRetries`: attempts to fix the same failure.
-- `quality`: see section 5. `reportMaxLines`: put this limit in each brief.
-Without `.claudeflow/`, use conservative, 3, 2, standard, 30. Do not create the folder unasked.
+## 2. Project state
+If the project has `.claudeflow/`, read these once, when they exist, and follow them:
+- `config.json`: settings below.
+- `memory.md`: durable project facts. Project files win over it.
+- `tasks.md`: open work from earlier sessions.
+
+Settings and defaults:
+- `agents.<name>.enabled` (true): never call a disabled agent; do the work yourself or use another.
+- `agents.<name>.model`: if it differs from the agent's default (worker haiku, developer sonnet, specialist and reviewer opus), pass it as `model` on the Agent call.
+- `delegation` (`conservative`): delegate only when clearly worthwhile. `balanced`: also delegate medium searches and self-contained pieces.
+- `maxParallel` (3): agents running at once. `maxRetries` (2): attempts to fix the same failure.
+- `quality` (`standard`): see section 5. `reportMaxLines` (30): put this limit in each brief.
+- `memory.enabled` (true), `memory.maxEntries` (100): see memory.md below.
+
+Without `.claudeflow/`, use the defaults and do not create the folder unasked.
 
 ## 3. Brief agents tightly
 Give: goal, exact files or search area, constraints, what to return, how to check it. Pass paths, not file contents or chat history. Put related small jobs in one brief. Never give two agents the same question without a reason. Do not repeat work an agent is doing.

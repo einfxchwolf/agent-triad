@@ -9,13 +9,14 @@ Parallelize only when pieces are independent and large enough to repay coordinat
 5. Integrate centrally, then run the combined tests.
 
 ## Task list
-Track only larger work (three or more tasks, or work spanning sessions). `CF` is `node "<plugin>/scripts/state.mjs"`, as in SKILL.md.
 
-    CF task add --title "Plugin commands" --agent specialist --priority high --output "src/commands" --check "build passes"
-    CF task add --title "Integrate" --agent main --deps 1
-    CF task ready                      # what can start now
-    CF task set 1 in_progress
-    CF task set 1 completed --note "gradle build ok"
-    CF task list
+Track only larger work (three or more tasks, or work spanning sessions), in `.claudeflow/tasks.md`, one table row per task:
 
-Statuses: pending, planning, in_progress, waiting, reviewing, completed, failed. Agents: main, worker, developer, specialist, reviewer. Only you update the list; agents report back to you.
+```markdown
+| ID | Status | Priority | Agent | After | Task | Expected output | Check |
+|----|--------|----------|-------|-------|------|-----------------|-------|
+| 1 | in_progress | high | specialist | - | Plugin commands | src/commands | build passes |
+| 2 | pending | medium | main | 1 | Integrate | working jar | tests pass |
+```
+
+Statuses: pending, planning, in_progress, waiting, reviewing, completed, failed. Agents: main, worker, developer, specialist, reviewer. A task is ready when every task in its "After" column is completed. Remove completed rows once the whole job is done. Only you edit this file; agents report back to you.

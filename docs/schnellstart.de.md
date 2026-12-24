@@ -5,7 +5,6 @@ ClaudeFlow verteilt Aufgaben in Claude Code auf drei Modelle: **Sonnet** koordin
 ## 1. Voraussetzungen
 
 - Claude Code
-- Node.js 18 oder neuer (`node --version` muss funktionieren)
 
 ## 2. Installieren
 
@@ -38,7 +37,6 @@ Ein Plugin kann das Hauptmodell nicht festlegen. Deshalb einmal eingeben:
 | `/claudeflow:init` | Legt `.claudeflow/` im Projekt an (optional) |
 | `/claudeflow:orchestrate <Aufgabe>` | Bearbeitet eine größere Aufgabe |
 | `/claudeflow:status` | Einstellungen, Gedächtnis, offene Aufgaben |
-| `/claudeflow:usage` | Aufgezeichneter Token-Verbrauch |
 
 ## 5. Einstellungen
 
@@ -52,11 +50,11 @@ In `.claudeflow/config.json`, zum Beispiel:
 }
 ```
 
-Alle Optionen stehen in der [README](../README.md#configuration).
+Die Einstellungen sind Anweisungen an Claude und werden nicht technisch erzwungen. Alle Optionen stehen in der [README](../README.md#configuration).
 
 ## Tipps zum Token-Sparen
 
 - Kleine Fragen einfach direkt stellen, ohne `orchestrate`.
 - Opus nur dort, wo es sich lohnt.
 - `quality: "light"` für unkritische Projekte.
-- Mit `/claudeflow:usage` den Verbrauch prüfen.
+- Mit `/usage` den Verbrauch prüfen.
